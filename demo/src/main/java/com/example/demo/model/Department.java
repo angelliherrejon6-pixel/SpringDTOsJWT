@@ -26,6 +26,7 @@ import java.util.Set;
 
 
 @Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
@@ -49,6 +50,7 @@ public class Department {
             inverseJoinColumns = @JoinColumn(name = "deparments_id")
     )
     @Setter 
+    @Builder.Default
     private Set<Producto> productos = new HashSet<>();
 
 }

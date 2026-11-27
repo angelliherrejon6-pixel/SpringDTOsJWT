@@ -26,6 +26,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
@@ -46,15 +47,18 @@ public class Producto {
 
     @JsonManagedReference
     @OneToMany(mappedBy = "producto",cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private Set<Comment> comentarios;
+    @Builder.Default
+    private Set<Comment> comentarios = new HashSet<>();
 
     @JsonManagedReference
     @OneToMany(mappedBy = "producto",cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @Setter 
-    private Set<Image> imagenes;
+    @Builder.Default
+    private Set<Image> imagenes = new HashSet<>();
 
     @JsonBackReference
     @ManyToMany(mappedBy = "productos", fetch = FetchType.EAGER)
     @Setter 
+    @Builder.Default
     private Set<Department> deparments = new HashSet<>();
 }

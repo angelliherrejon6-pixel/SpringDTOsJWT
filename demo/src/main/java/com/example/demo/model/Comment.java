@@ -20,6 +20,7 @@ import lombok.Setter;
 
 
 @Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
